@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Boxes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    .box {
+      width: 100%;
+      max-width: 600px;
+      height: 100px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 20px;
+      position: relative;
+    }
+
+    .box.expanded {
+      height: 250px;
+    }
+
+    .box-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+      margin-top: 20px;
+    }
+
+    .box.expanded .options {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .option-group {
+      margin-bottom: 15px;
+    }
+
+    .option-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .colors button,
+    .sizes button {
+      margin-right: 10px;
+      margin-bottom: 5px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .colors button {
+      background-color: #ccc;
+    }
+
+    .sizes button {
+      background-color: #ddd;
+    }
+
+    .top { margin-top: 0; }
+    .bottom { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+
+  <div class="box top" id="box1">
+    <div class="box-title">Top Box</div>
+    <div class="options">
+      <div class="option-group colors">
+        <label>Color:</label>
+        <button data-color="#FFB6C1">Pink</button>
+        <button data-color="#ADD8E6">Blue</button>
+        <button data-color="#90EE90">Green</button>
+      </div>
+      <div class="option-group sizes">
+        <label>Size:</label>
+        <button data-size="150px">Small</button>
+        <button data-size="250px">Medium</button>
+        <button data-size="350px">Large</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="box middle" id="box2">
+    <div class="box-title">Middle Box</div>
+    <div class="options">
+      <div class="option-group colors">
+        <label>Color:</label>
+        <button data-color="#FFD700">Gold</button>
+        <button data-color="#DDA0DD">Plum</button>
+        <button data-color="#87CEEB">Sky</button>
+      </div>
+      <div class="option-group sizes">
+        <label>Size:</label>
+        <button data-size="150px">Small</button>
+        <button data-size="250px">Medium</button>
+        <button data-size="350px">Large</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="box bottom" id="box3">
+    <div class="box-title">Bottom Box</div>
+    <div class="options">
+      <div class="option-group colors">
+        <label>Color:</label>
+        <button data-color="#FFA07A">Salmon</button>
+        <button data-color="#8FBC8F">Sea Green</button>
+        <button data-color="#B0C4DE">Light Steel Blue</button>
+      </div>
+      <div class="option-group sizes">
+        <label>Size:</label>
+        <button data-size="150px">Small</button>
+        <button data-size="250px">Medium</button>
+        <button data-size="350px">Large</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const boxes = document.querySelectorAll('.box');
+
+    boxes.forEach(box => {
+      box.addEventListener('click', function(e) {
+        // Collapse other boxes
+        boxes.forEach(b => {
+          if (b !== box) {
+            b.classList.remove('expanded');
+          }
+        });
+
+        // Toggle current box
+        box.classList.toggle('expanded');
+        e.stopPropagation(); // Prevent body click event
+      });
+
+      // Color buttons
+      const colorButtons = box.querySelectorAll('.colors button');
+      colorButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const color = btn.getAttribute('data-color');
+          box.style.backgroundColor = color;
+          e.stopPropagation();
+        });
+      });
+
+      // Size buttons
+      const sizeButtons = box.querySelectorAll('.sizes button');
+      sizeButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const size = btn.getAttribute('data-size');
+          box.style.height = size;
+          e.stopPropagation();
+        });
+      });
+    });
+
+    // Collapse all boxes if clicked outside
+    document.body.addEventListener('click', () => {
+      boxes.forEach(box => box.classList.remove('expanded'));
+    });
+  </script>
+</body>
+</html>
